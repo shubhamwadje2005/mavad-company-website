@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for MVAD Color Scheme */
+:root {
+  --mvad-blue: #1E5A96;
+  --mvad-pink: #E91E63;
+  --mvad-purple: #9C27B0;
+  --mvad-green: #4CAF50;
+  --mvad-orange: #FF9800;
+  --mvad-teal: #00BCD4;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 215 95% 36%;  /* MVAD Blue */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 326 100% 55%; /* MVAD Pink */
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 215 95% 36%;
+    --chart-1: 215 95% 36%; /* MVAD Blue */
+    --chart-2: 122 39% 49%; /* MVAD Green */
+    --chart-3: 326 100% 55%; /* MVAD Pink */
+    --chart-4: 291 64% 42%; /* MVAD Purple */
+    --chart-5: 36 100% 50%; /* MVAD Orange */
+    --radius: 0.75rem;
+  }
+  
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 215 95% 36%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 326 100% 55%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 215 95% 36%;
+    --chart-1: 215 95% 36%;
+    --chart-2: 122 39% 49%;
+    --chart-3: 326 100% 55%;
+    --chart-4: 291 64% 42%;
+    --chart-5: 36 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    scroll-behavior: smooth;
+  }
+  
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+@layer components {
+  /* MVAD Themed Components */
+  .mvad-gradient-text {
+    background: linear-gradient(135deg, #1E5A96 0%, #E91E63 25%, #9C27B0 50%, #4CAF50 75%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .mvad-glass {
+    @apply bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border border-white/20 dark:border-gray-800/50;
+    box-shadow: 0 8px 32px rgba(30, 90, 150, 0.1);
+  }
+  
+  .mvad-hero-bg {
+    background: linear-gradient(135deg, rgba(30, 90, 150, 0.05) 0%, rgba(233, 30, 99, 0.05) 25%, rgba(156, 39, 176, 0.05) 50%, rgba(76, 175, 80, 0.05) 75%, rgba(255, 152, 0, 0.05) 100%);
+  }
+  
+  .mvad-card-hover {
+    @apply transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  
+  .mvad-card-hover:hover {
+    box-shadow: 0 25px 50px rgba(30, 90, 150, 0.15);
+  }
+  
+  .circuit-bg {
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(76, 175, 80, 0.1) 0%, transparent 20%),
+      radial-gradient(circle at 80% 80%, rgba(30, 90, 150, 0.1) 0%, transparent 20%),
+      radial-gradient(circle at 40% 40%, rgba(233, 30, 99, 0.1) 0%, transparent 20%);
+  }
+  
+  /* Animation utilities */
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-10 transition-all duration-700;
+  }
+  
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  .stagger-animation > * {
+    @apply opacity-0 translate-y-10 transition-all duration-500;
+  }
+  
+  .stagger-animation.visible > *:nth-child(1) { transition-delay: 0.1s; @apply opacity-100 translate-y-0; }
+  .stagger-animation.visible > *:nth-child(2) { transition-delay: 0.2s; @apply opacity-100 translate-y-0; }
+  .stagger-animation.visible > *:nth-child(3) { transition-delay: 0.3s; @apply opacity-100 translate-y-0; }
+  .stagger-animation.visible > *:nth-child(4) { transition-delay: 0.4s; @apply opacity-100 translate-y-0; }
+  .stagger-animation.visible > *:nth-child(5) { transition-delay: 0.5s; @apply opacity-100 translate-y-0; }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .mvad-glass {
+    @apply bg-white dark:bg-black border-2 border-black dark:border-white;
+  }
+}
